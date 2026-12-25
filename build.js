@@ -1126,10 +1126,13 @@ fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: tru
 if (fs.existsSync(path.join(ROOT, 'robots.txt'))) {
   fs.copyFileSync(path.join(ROOT, 'robots.txt'), path.join(DIST, 'robots.txt'));
 }
-// 搜索引擎站长验证文件（如百度 baidu_verify_*.html）：放仓库根目录即随构建发布
+// 搜索引擎站长验证文件（如百度 baidu_verify_*.html）与 _redirects：放仓库根目录即随构建发布
 fs.readdirSync(ROOT).filter(f => /^baidu_verify_.*\.html$/.test(f)).forEach(f => {
   fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 });
+if (fs.existsSync(path.join(ROOT, '_redirects'))) {
+  fs.copyFileSync(path.join(ROOT, '_redirects'), path.join(DIST, '_redirects'));
+}
 try {
   const siteCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
   if (siteCfg.indexNowKey) {
