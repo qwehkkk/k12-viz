@@ -26,7 +26,9 @@ const SITE = {
   // 留言接口：部署 Cloudflare Pages Functions + D1 后改为 '/api/comments'
   commentApi: '/api/comments',
   // Cloudflare Web Analytics 站点 token（留空则不注入统计脚本）
-  cfBeacon: '012d1b2ea4ec44e8b1aa4c114f2a96ed'
+  cfBeacon: '012d1b2ea4ec44e8b1aa4c114f2a96ed',
+  // 百度站长平台站点验证 code（留空则不注入）
+  baiduVerify: 'codeva-qcDUBVufSb'
 };
 
 /* 统计脚本（无 cookie、不采集个人信息，仅 PV/来源/地区） */
@@ -215,6 +217,7 @@ function head(title, desc, root, ch, cur, ctx) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${SITE.baiduVerify ? `<meta name="baidu-site-verification" content="${SITE.baiduVerify}">` : ''}
 ${store}
 <style>
 ${CSS}
